@@ -1,0 +1,459 @@
+{
+  "created_at": 1766327844.515297,
+  "chunks": [
+    {
+      "text": "Blockchain for Remote Patient Monitoring Data\nABSTRACT\nRemote Patient Monitoring (RPM) is an emerging pillar of digital health that supports\npatients with chronic illnesses, post -operative recovery, and elderly care through wearable\nsensors, IoT devices, and telemedicine. By enabling near -real-time data collec tion, RPM\nallows early detection of clinical deterioration, improving outcomes and continuity of care.\nHowever, large -scale adoption is limited by challenges such as data privacy, security,\ninteroperability, and patient consent management. Blockchain techn ology, as a decentralized\nand tamper-resistant ledger, offers a promising framework to enhance data integrity, ensure\nsecure access, and support patient -controlled sharing. This chapter outlines the integration of\nblockchain with RPM systems, discusses cur rent architectures and pilot studies, and\nhighlights regulatory and practical perspectives for future healthcare implementation.\nKeywords: Blockchain; Remote Patient Monitoring ; Healthcare Data Security ;\nInteroperability; Smart contracts; Digital health; Telemedicine.\n1. Introduction\nRemote Patient Monitoring (RPM) is a new paradigm in the existing healthcare system",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.1",
+      "chunk_id": "545b979beb30e2a918bcc3a58ca8969dcd1fbadd"
+    },
+    {
+      "text": "toring ; Healthcare Data Security ;\nInteroperability; Smart contracts; Digital health; Telemedicine.\n1. Introduction\nRemote Patient Monitoring (RPM) is a new paradigm in the existing healthcare system and\nresorts to the use of digital technologies to gather, transfer, and process health -related\ninformation about patients who leave the routine clinical environment at any time [1]. Such\ndata feeds may include vital signs, medication compliance, glucose, or electrocardiographic\nwarnings and be sent to the medical professionals in real time to allow them to make\nproactive decisions. It  incorporates wearable sensors, mobil e health apps, home medical\ndevices, and implantable monitoring technology among other devices and thus fills the gap\nbetween the patient and the provider. It is especially significant in the treatment of chronic\nillnesses, geriatrics, and monitoring of  post-hospital discharge. In the case of patients with\ndiabetes, cardiovascular diseases, chronic obstructive pulmonary disease (COPD), and\nhypertension, RPM enables early identification of clinical deterioration  [2,3]. It  assists with\nindependent living and timely interventions in geriatric populations and lowers ",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.1",
+      "chunk_id": "1228ec5af9ed93cebc95aee00b079cfffbc9dc06"
+    },
+    {
+      "text": "y disease (COPD), and\nhypertension, RPM enables early identification of clinical deterioration  [2,3]. It  assists with\nindependent living and timely interventions in geriatric populations and lowers the\nreadmission rates and maximizes follow -ups in the post -discharge scenario [4]. The\nimportance of RPM as a component of continuity of care and as a method to m inimize the\nnumber of in -person interactions was also emphasized by the COVID -19 pandemic that\naccelerated its adoption [5]. It is not without serious problems regardless of these advantages.\nIssues of data security, patient confidentiality, interoperab ility of systems, scalability, and\nintegrity of transmitted health information remain a barrier to wide implementation [6].\nDisjointed health information systems, different platforms of devices, and the absence of\nstandardized protocols further makes the s eamless data exchange difficult. Moreover, patient\nhealth data is sensitive, and therefore an RPM system is an appealing target of cyberattack,\nwhich leads to ethical and legal issues in consent and confidentiality and trust [7].\nTo enhance these constrain ts, scientists and policy makers are resorting to the new digital",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.1",
+      "chunk_id": "aeb510eef0eef2d1ee3827d4509aff8d67258a46"
+    },
+    {
+      "text": "arget of cyberattack,\nwhich leads to ethical and legal issues in consent and confidentiality and trust [7].\nTo enhance these constrain ts, scientists and policy makers are resorting to the new digital\ntechnologies. The Internet of Things (IoT) is used to provide constant connectivity between\nhealth devices, whereas artificial intelligence (AI) is used to improve the predictive analytics\nand decision support. The most promising of these is the blockchain technology, a disruptive",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.1",
+      "chunk_id": "9459188f5a6da5d7148caee4b76766168dbd1e28"
+    },
+    {
+      "text": "technology that can help curb the weaknesses of handling healthcare data management [8].\nBlockchain makes health records airtight, auditable, and easily available t o authorized parties\nby making sure that the data is stored in a decentralized, transparent, and immutable storage\nformat. The cryptographic capability also enhances privacy protection as well as allows\ninteroperability to a variety of healthcare systems [ 9,10]. Considering these opportunities,\nblockchain integration with RPM provides a shift in paradigm between the traditional\ncentralized systems to safe, patient -centered, and trust-based healthcare ecosystems. A single\nsystem of data integrity, safe shari ng, and enhanced transparency can be established with the\nhelp of blockchain and encourage patient trust and collaboration between healthcare\nproviders, insurers, researchers, and regulators.\nThis chapter has a specific goal, which is to develop a broad de scription of the use of\nblockchain in the improvement of RPM systems. It will present the basics of blockchain\ntechnology, critically assess its use in healthcare, emphasize its potential to solve current\nissues in RPM and speculate on future research and clinica",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.2",
+      "chunk_id": "fff29d150c5136a53bb6391254bd48bb16a69bf6"
+    },
+    {
+      "text": "stems. It will present the basics of blockchain\ntechnology, critically assess its use in healthcare, emphasize its potential to solve current\nissues in RPM and speculate on future research and clinical translation.\n2. Remote Patient Monitoring (RPM)\nRemote patient monitoring, or RPM, is a breakthrough in healthcare delivery because of the\npossibility to constantly monitor patient health even outside of a traditional clinical facility. It\ncombines wearable solutions, IoT -based devices, and safe communication networks with\ncloud-based data systems to improve patient outcomes, streamline clinical decision -making,\nand decrease hospital burden. It was adopted faster thanks to the COVID -19 pandemic, and\nRPM has become one of the key components of digital health ecosystems on the global stage.\n2.1 RPM Architecture and Components:\n2.1.1 Smart wear and Sensors and IoT Medical Devices.\nRPM is based on the principle of wearable and Internet of Things -based medical devices\nmonitoring key health indicators. This include smartwatches that track heart rate or oxygen\nsaturation, continuous glucose monitors (CGM) to monitor diabetes, an  IoT-enabled blood\npressure monitor, pulse oximeter, and i",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.2",
+      "chunk_id": "89101c121e4a86d4f495b25a3abcedab83fcd49d"
+    },
+    {
+      "text": "h indicators. This include smartwatches that track heart rate or oxygen\nsaturation, continuous glucose monitors (CGM) to monitor diabetes, an  IoT-enabled blood\npressure monitor, pulse oximeter, and implantable cardiac devices sending telemetry data.\nSuch devices offer real-time data on the health condition of patients and minimize the need to\nvisit in person [11,12].\n2.1.2 Data acquisition, storage and transmission.\nThe second element is the safe purchase and transfer of the information via Bluetooth, Wi -Fi,\nor 5G connections. This information is encrypted to provide patient confidentiality and is\nstored in cloud platform or hospital servers.  As the volume of health data continues to grow,\nedge computing can be used to process information in place, and AI/ML algorithms identify\nirregularities, like arrhythmias or hypoglycemia [13, 14].\n2.1.3 Connectivity in Clinical Dashboards and EHRs.\nThe last phase is the incorporation of the data into Electronic Health Records (EHRs) and its\nrepresentation on clinical dashboards. These dashboards provide real-time alerts, allowing the",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.2",
+      "chunk_id": "8f9a8f92b01e54d10cf83fc6c369886806ebd258"
+    },
+    {
+      "text": "providers to take action in a timely manner. Interoperability standard s, e.g. HL7 FHIR, are\ndeployed to guarantee interoperability of data across systems [15] (table 1).\nTable 1: Common RPM Devices, Features, and Data Types This table provides an overview\nof the most widely used remote patient monitoring (RPM) devices, their key functionalities,\nthe type of health data they collect, and their clinical app lications in chronic disease\nmanagement. It highlights how wearables and home -based devices contribute to improved\nmonitoring and continuity of care.\nDEVICE TYPE FEATURES DATA\nCOLLECTED\nCLINICAL UTILITY\nSmartwatch\n(Fitbit, Apple)\nContinuous\nmonitoring, alerts\nHR, SpO₂, activity Arrhythmia detection,\nlifestyle monitoring\n[11,29].\nCGM (e.g.,\nDexcom, Abbott)\nReal-time glucose\ntracking\nBlood glucose Diabetes self -management\n[13,16].\nIoT BP Monitor Home-based BP\nmeasurement\nSystolic & diastolic\nBP\nHypertension control\n[17,15].\nPulse Oximeter Portable, wireless SpO₂, HR COPD, COVID -19\nmonitoring [18,21].\nSmart Inhaler Usage adherence\ntracking\nInhaler frequency &\npatterns\nAsthma & COPD\nmanagement [22,28].\nCardiac\nImplantable\nDevice\nRemote telemetry ECG, arrhythmia\nevents\nHeart failur",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.3",
+      "chunk_id": "a817c5cb1847a5576ee6c1f0d261f1a7e5101597"
+    },
+    {
+      "text": "onitoring [18,21].\nSmart Inhaler Usage adherence\ntracking\nInhaler frequency &\npatterns\nAsthma & COPD\nmanagement [22,28].\nCardiac\nImplantable\nDevice\nRemote telemetry ECG, arrhythmia\nevents\nHeart failure & atrial\nfibrillation [19,26].\n2.2 RPM Clinical Uses.\n2.2.1 Chronic Disease Management\nRPM is an essential part in the care of diabetes, hypertension, COPD, and heart failure.\nCGMs reduce the variability of the HbA1c and the risk of hypoglycemia in diabetes [16].\nHome-based BP monitors can enhance adherence and decrease cardiovascular events  in\nhypertension with the help of IoT technologies [17]. In the case of COPD, wearable\noximeters and smart inhalers enable the frequent determination of exacerbations, which\nminimizes emergency admissions [18]. Remote weight monitoring and implantable sens ors\nidentify fluid overload in heart failure, eliminating readmissions [19]. 2.2.2 Extended Care\nApplications",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.3",
+      "chunk_id": "15215c9b696aeffa061626229a934b602d4098bb"
+    },
+    {
+      "text": "RPM helps post -surgical patients. Research indicates that RPM will lower the probability of\ninfection, readmission, and length of stay, as well as patient satisfaction [20 ]Older patients\nwho are vulnerable due to various comorbidities can be followed at home. RPM al lows the\ndetection of falls, sleep, and medication compliance, which fosters independence and\ndecreases the stress of caregivers [21,22].\n2.3 RPM Data Management Problems.\n2.3.1 Patient Privacy and Data Security.\nSensitive health data transmission br ings up cybersecurity issues, such as hacking,\nransomware, and unauthorized access. Such laws as HIPAA (USA) and GDPR (EU) provide\nstrict rules in terms of the safe processing of personal health information [23,24].\n2.3.2 Inter-Device interoperability\nThe inability to have standardized data formats across various devices and vendors is a\nbarrier to integration. Hl7 FHIR and other open standards should be adopted in order to\nfacilitate interoperability [25].\n2.3.3 Integrity of Data and Real-time Availability.\nData loss, corruption or delays can threaten patient safety. The blockchain technology has\npotential solutions to have tamper proof verifiable information. Likewise, ",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.4",
+      "chunk_id": "bf2561debf3b9c9ca1f18b8a6c0d96dfa0484947"
+    },
+    {
+      "text": " Data and Real-time Availability.\nData loss, corruption or delays can threaten patient safety. The blockchain technology has\npotential solutions to have tamper proof verifiable information. Likewise, edge computing\nreduces transmission delay resulting in prompt clinical decision-making [26,27].\n2.3.4 Policy and Regulatory Issues.\nThere are ongoing changes in regulatory frameworks of RPM. Matters relating to models of\nreimbursements, liability of a misconduct in mismanaging the data, and cross -border data\nsharing are yet to be addressed. Although organizations such as the WHO have released\ndigital health strategies, there are differences in adoption across the world [28,29].\n3 Blockchain technology:\nA blockchain is a distributed and write-only digital registry in which information is stored in\nsequentially connected blocks encrypted with cryptographic algorithms [4 7,51]. To ensure a\ntamper-evidence and order of sequence, transaction records, a block timestamp, and a\ncryptographic hash of the previous block are added to each block [5 3,54]. Blockchain does\nnot rely on one administrator, unlike other traditional databases that tend to be centralized. It\noperates through a peer-to-pe",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.4",
+      "chunk_id": "5b1bf7ad218cd5c483a2f5e5489c0dfe8b38f70b"
+    },
+    {
+      "text": " of the previous block are added to each block [5 3,54]. Blockchain does\nnot rely on one administrator, unlike other traditional databases that tend to be centralized. It\noperates through a peer-to-peer (P2P) network of nodes,  with each participant having a copy\nof the ledger [8,30]. It is based on this structure and four defining principles:\n Decentralization: Removes middlemen (e.g. banks, insurers, central registries).\nV alidations are done by each node, avoiding one point of failure [8,34].",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.4",
+      "chunk_id": "89b79a1e4547732047f5cd48c572fccbee2b8a33"
+    },
+    {
+      "text": " Immutability: Once proven and verified, data is immutable, such that altering a single\nblock invalidates all of the succeeding blocks, making these computationally\ninfeasible [32,47].\n Transparency: This is provided by the fact that transactions can be visible to network\nparticipants (at varying levels of permission) [49, 51].\n Consensus: Consensus algorithms (e.g., Proof of Work, Proof of Stake) are used to\nreach consensus between nodes on what transactions are valid [47,48,54].\n3.1 Historical Evolution\n Foundations Pre -Blockchain The idea is based on previous research on distributed\ntimestamping (e.g. Haber and Stornetta, 1991) and hash-chaining [47].\n Blockchain 1.0 (2009): It was introduced through Bitcoin and only provides\ncryptocurrency transactions with Proof of Work [54].\n Blockchain 2.0 (2013 -2015): Ethereum and smart contracts emerged, which can\nimplement business logic beyond money transfers [52].\n Blockchain 3.0 (2017-present): Implemented in various sectors, including healthcare,\nsupply chain, IoT, voting system, and scholarly publishing [3 4,35,38,47]. The\nadoption of healthcare in particular has been accelerating since 2018 because of\nincreasing questions a",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.5",
+      "chunk_id": "f106284eecf83e4f91e0950e578d95c773f4f125"
+    },
+    {
+      "text": "uding healthcare,\nsupply chain, IoT, voting system, and scholarly publishing [3 4,35,38,47]. The\nadoption of healthcare in particular has been accelerating since 2018 because of\nincreasing questions about data privacy, interoperability, and cybersec urity risks in\nElectronic Health Records (EHRs) [39,40].\n3.2 Healthcare blockchain Architecture: Core Components\n3.2.1 Nodes: Represent participants (e.g. hospitals, labs, pharmacies, insurance companies).\nNodes may be full node (keeping the entir e ledger), lightweight nodes, or validator node\n[35,39].\n3.2.2 Blocks: Stored batches of validated healthcare (e.g., lab results, prescriptions). In order\nto enable the connection and irreversibility, every block has a cryptographic hash of the\nprevious block [51].\n3.2.3 Ledger: A common and tamper -proof digital health record shared by all nodes. All\nparticipants have access to the same source of truth, cutting down on duplication and fraud\n[53].\n3.2.4 Smart Contracts: Automatically executed code in the blockchain that implements\nregulations, like patient consent, insurance claim, or drug supply approval [3 4,52]. As an\nexample, a smart contract can ensure that a lab shares the result with a ",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.5",
+      "chunk_id": "7bffdecacecb2c0bee8d705e351e0bcfaee31eb9"
+    },
+    {
+      "text": " in the blockchain that implements\nregulations, like patient consent, insurance claim, or drug supply approval [3 4,52]. As an\nexample, a smart contract can ensure that a lab shares the result with a physician provided\nthat patient consent is cryptographically checked.\n3.3 Blockchain types in healthcare.\n3.3.1 Public Blockchains: Free and non -censored (e.g., Bitcoin, Ethereum). A high level of\ntransparency, high security due to decentralization. Not suitable with sensitive healthcare\ninformation because it has privacy issues and it is slow to transact [47,48].",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.5",
+      "chunk_id": "9f4d0784622f2a75de221fdefcc2010c82e35e49"
+    },
+    {
+      "text": "3.3.2 Private Blockchains: Limited to a set of participants (e.g., Hyperledger Fabric).\nScalable, privacy preserving faster. Hospital consortium which keeps EHRs in a single\nhospital network [30,50].\n3.3.3 Hybrid Blockchains: Driven by a variety of institutions (e.g. a number of hospitals,\nregulators). Moderation between decentralization and effectiveness. National health data\nnetworks in which data are shared by more than one stake holder under controlled\ncircumstances [33,39,40].\nThis architecture directly caters to data interoperability, patient privacy and safe exchange of\nsensitive information, which are major problems in healthcare systems worldwide [35,51,53].\n4. Consensus Mechanisms\n4.1 Proof of Work (PoW): To authenticate blocks, miners solve mathematical puzzles. Great\nsecurity, prevention of Sybil attacks. Slow (Bitcoin = 7 transactions/sec) and huge energy\nusage. Not suitable in real -time clinical data, bec ause of lack of latency and efficiency\n[32,38].\n4.2 Proof of Stake (PoS): The amount of bitcoin staked defines validators that are chosen.\nPoW-faster, energy efficient. Centralization risk (wealth concentrated in fewer and fewer\nhands). Better than Po W, the reliabi",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.6",
+      "chunk_id": "15ad05fd9735f8b16ec058afaafb328ad3a4fad3"
+    },
+    {
+      "text": " (PoS): The amount of bitcoin staked defines validators that are chosen.\nPoW-faster, energy efficient. Centralization risk (wealth concentrated in fewer and fewer\nhands). Better than Po W, the reliability of validators concerning important data in healthcare\nsettings [36,48,54].\n4.3 Practical Byzantine Fault Tolerance (PBFT): The nodes interact and reach consensus\nregarding a transaction despite the malicious behavior of some nodes. Low latency, high\nthroughput, is suited to permissioned networks. The larger the network, the higher the\ncommunication overhead. Better suited to personal blockchains or consortium blockchains\nwhere known and semi -trusted participants (e.g., hospitals, regulators) are involved\n[38,45,47].\n4.4 Proof of Authority (PoA): Authorized validators  (trusted authority) confirm blocks.\nQuick, efficient and less resource intensive. Consolidation risk in case of power malpractices.\nBest fitted in groups of hospitals or health networks controlled by the government [33,44].\n4.5 Hybrid Models Hybrid P oS + PBFT or IoT-optimized consensus mechanisms. Applied in\nthe healthcare IoT and remote patient -monitoring scenarios where energy efficiency and low\nlatency are esse",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.6",
+      "chunk_id": "ddba4bf9f949c085052fcc8c0199596326c9bd57"
+    },
+    {
+      "text": "44].\n4.5 Hybrid Models Hybrid P oS + PBFT or IoT-optimized consensus mechanisms. Applied in\nthe healthcare IoT and remote patient -monitoring scenarios where energy efficiency and low\nlatency are essential [36,39,43]. Example: Lightweight Proof of Authority (so as not to make\nwearable devices slow) used together with PBFT (to create the trust needed) in data networks\nin wearable devices.\n5. Blockchain in Healthcare\n5.1 Current Applications\n5.1.1 Electronic Health Records (EHRs).\nThe modern medical sector highly depends on EHRs, yet, their interoperability and safety of\nthe data is a pressing issue. The old -fashioned centralized databases are likely to be affected\nby data silos, unauthorized access, and lack of efficiency in record sharing between providers.",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.6",
+      "chunk_id": "cb023c55cd42240b439398cde77f134be0933361"
+    },
+    {
+      "text": "Blockchain provides a decentralized registry that allows patient records to be securely stored,\nhas immutable storage, and cannot be tampered with. Smart contracts will be used to grant\naccess to patients, giving them the opport unity to decide on who is allowed to access their\nhealth information. Two examples of recent blockchain -based EHR systems include the\ninnovative MedRec which showed how decentralized systems could facilitate medical record\naccess and minimize administrativ e overhead, at the same time increasing patient\nconfidentiality [55,56].\n5.1.2 Clinical Trials and Data Integrity\nClinical trials have been characterized by certain problems of selective reporting, false data\nand a lack of transparency. Blockchain mak es trial data time -stamped, which helps to\npreserve the integrity and makes data immutable and verifiable. This openness improves the\ntrust among the regulators, sponsors and patients. Services such as Trial Chain have tested\nblockchain to captur e clinical trial protocols, adverse events and consent forms to enhance\nreproducibility and minimize the chances of fraud [5 7-59]. Additionally, blockchain enables\nreal-time tracking of multicentric trials and it",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.7",
+      "chunk_id": "d9960978665a0b1d6c818644f7fe8a74007bdfc7"
+    },
+    {
+      "text": "ial protocols, adverse events and consent forms to enhance\nreproducibility and minimize the chances of fraud [5 7-59]. Additionally, blockchain enables\nreal-time tracking of multicentric trials and it is used to recruit patients by sharing e ligibility\ncriteria in a privacy-guaranteeing fashion.\n5.1.3 Supply Chain and Drug Traceability.\nFake drugs are an issue all over the world, but especially in developing and developing\nnations. Supply chains that are based on Blockchain offer end -to-end visibility of\nmanufacturers to pharmacies. All transactions; manufacturing, distribution, storage, and\ndispensing are maintained on a common book which can be audited by regulators and other\ninterested parties. IBM applications in Blockchain and MediLedge r are worth mentioning\nbecause they guarantee the authenticity of drugs and compliance with such laws as the U.S.\nDrug Supply Chain Security Act (DSCSA) [6 0,61]. Recall efficiency is also enhanced\nthrough blockchain since defective batches are discovered  promptly hence reducing risks to\nthe safety of patients.\n5.2 Remote Patient Monitoring (RPM) Advantages.\n5.2.1 Improved Data Safety and privacy.\nRPM creates endless wearable and IoT health d",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.7",
+      "chunk_id": "90d925cbd4e9a074e96510b8bac0dbbbc86c66f8"
+    },
+    {
+      "text": "scovered  promptly hence reducing risks to\nthe safety of patients.\n5.2 Remote Patient Monitoring (RPM) Advantages.\n5.2.1 Improved Data Safety and privacy.\nRPM creates endless wearable and IoT health data streams. Blockchain is cryptographically\nsecure, which makes it less susceptible to cyberattacks and unauthorized access. The consent\nis dynamically granted and revoked by the patients, guaranteeing complete control over their\npersonal information [6 2,63]. This patient -focused practice is also consistent wit h such data\nprotection standards as GDPR and HIPAA.\n5.2.2 Interoperability between Devices/Platforms.\nFragmented ecosystems in which devices and platforms are unable to communicate with each\nother easily are among the most urgent issues in the field of RPM. Blockchain is a common\nlayer which facilitates interoperability by delivering immutable, accessible, standardized\nrecords (as in figure 1). This helps in the integration of data between different vendors to one\ncredible profile of a patient [64-66].",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.7",
+      "chunk_id": "8ed4a84fcac00be456c27a02ab23a72f4adb0754"
+    },
+    {
+      "text": "Figure 1: Workflow of Remote Patient Monitoring (RPM) in Telemedicine Description:This\nfigure illustrates the process of remote patient monitoring. Patient-generated health data (via\nwearables and home devices) are transmitted securely through IoT/cloud platforms to\nhealthcare providers. The clinical team analyses the data and provides feedback or\ninterventions through teleconsultations, enabling continuous care, early detection of\ncomplications, and improved outcomes.\n5.2.3 Live Access and Auditability.\nBlockchain enables healthcare nurses and patients to access and audit health data in real time.\nAll data transaction is provenanced, making it transparent. As an example, clinicians are able\nto trace the precise origin of glucose readings of a  patient using a wearable device before\ndeciding on treatment [67].\n5.2.4 Patient Empowerment & Consent Management.\nBlockchain helps individuals to be in charge of their own medical records. Blockchain helps\npatients to own their health data. Smart con tracts enable fine -grained consent--patients may\nchoose whether their heart rate information can be used to monitor their health but not\nresearch [68,69]. Such decentralization creates trust a",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.8",
+      "chunk_id": "c42c1e205d47761b56bed0c8fdfe3b6e5b882891"
+    },
+    {
+      "text": "rt con tracts enable fine -grained consent--patients may\nchoose whether their heart rate information can be used to monitor their health but not\nresearch [68,69]. Such decentralization creates trust and participation and ethical utilization\nof health data.\n5.3 Case Studies\nRPM platforms that use blockchain to operate have ceased to be theoretical models and have\nturned into pilots in various healthcare institutions (table 2). These projects show\nenhancements in security, trust, and clinical decisions in ad dition to revealing scalability and\ncontrol concerned.\nTable 2: Blockchain-Enabled RPM Pilot Studies; This table summarizes selected pil ot\nstudies and case examples where blockchain technology has been integrated with remote\npatient monitoring systems. It outlines the study setting, technology used, health domain, and",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.8",
+      "chunk_id": "7197e0e88cda958edbe446dd8067a794528ebc40"
+    },
+    {
+      "text": "reported outcomes, emphasizing blockchain’s role in enhancing security, transparency, and\ninteroperability.\nYEAR STUDY/PLATFORM APPLICATION TECHNOLOGY KEY\nOUTCOMES\n2016 MedRec (MIT) Blockchain for\nEHR & RPM\nintegration\nEthereum-based shown that\npatient data can\nbe shared\nsecurely\nbetween\ninstitutions [55]\n2018 Trial Chain Clinical trial\nmonitoring &\nRPM data\nintegrity\nHyperledger Improved\ntransparency and\nreduced fraud in\ntrial data [57]\n2019 IBM Blockchain for\nPharma\nSupply chain\nmonitoring of\nbiologics\nHyperledger\nFabric\nEnhanced drug\ntraceability and\nregulatory\ncompliance [60]\n2020 Health Chain  (Pilot in\nEU)\nIoT-based RPM\nwith blockchain\nPrivate Ethereum Enabled secure\ntransmission of\nwearable data in\ncardiac patients\n[64]\n2021 Guard time Health RPM and\nvaccination\nrecord\nmanagement\nKSI Blockchain Ensured tamper -\nproof\nvaccination\ntracking during\nCOVID-19 [66]\n2022 Medi Ledger Network Drug authenticity\nand RPM -linked\nsupply\nPermissioned\nblockchain\nImproved\ncounterfeit drug\ndetection and\nlogistics\ntransparency\n[61]\n2023 BurstIQ RPM data\nexchange for\nchronic disease\nBig Data +\nBlockchain\nFacilitated\npatient-driven\nconsent and\ninteroperability\n[68]",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.9",
+      "chunk_id": "6f7d8c5d94409181542a0c1c0e863e37105ba8d1"
+    },
+    {
+      "text": "2024 Solve. Care Blockchain-based\nRPM for diabetes\nEthereum & AI\nintegration\nProvided real -\ntime access,\nreducing\nhospital visits\n[69]\n2025 Chronic Chain  (Pilot,\nIndia)\nBlockchain for\nRPM in COPD\npatients\nHybrid\nblockchain\nImproved\nadherence\nmonitoring and\nreduced\nmedication\nerrors [70]\n6. Blockchain and RPM.\n6.1 System Architecture\nRemote Patient Monitoring (RPM) use of blockchain needs a multi -layered structure, in\nwhich real-time, interoperable, and secure data sharing is performed (figure 2).\n6.1.1 IoT Sensors and Wearables\nAt the base are the IoT enabled devices, including continuous glucose monitors, ECG\npatches, pulse oximeters, and smart inhalers, which constantly gather patient health\ninformation. These machines play a role of recording the physiological signals and conveying\nthem to intermediate systems [71,72].\n6.1.2 Data Aggregation Layer\nRaw sensor data is usually both heterogeneous and high -volume. To prevent congestion in\nblockchains, preprocessing, filtering and temporal alignment of sensor data is done by data\naggregation gateways (e.g. cloud services or hosp ital server). Data summaries or hashed\nidentifiers are then only sent to the blockchain ledger and are ",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.10",
+      "chunk_id": "2632858905efda60d6223faf64b60e9c4fd02b31"
+    },
+    {
+      "text": "poral alignment of sensor data is done by data\naggregation gateways (e.g. cloud services or hosp ital server). Data summaries or hashed\nidentifiers are then only sent to the blockchain ledger and are only relevant [73].\n6.1.3 Blockchain Ledger\nProviding immutable evidence of health data, the blockchain is a decentralized storage. On -\nchain storage only stores critical data points or metadata depending on the design whereas\nbulk data is stored off-chain. This makes it scalable and also auditable and trustworthy.\n6.1.4 Clinician Dashboard\nLastly, clinician dashboards are displayed with the processe d and verified data. Certified\nhealthcare workers are also able to track patient conditions live, get notifications based on\nsmart contracts and view the full provenance of information [74].",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.10",
+      "chunk_id": "7f5e291540f13bdfc897568033a0f81cc31d7ae8"
+    },
+    {
+      "text": "Figure 2: Blockchain-Enabled Healthcare Data Management Model; This figure shows the\nlayered architecture of a blockchain -enabled RPM ecosystem. IoT wearables and sensors\ngenerate patient data, which is aggregated and filtered through cloud/edge gateways. The\nblockchain ledger records hashed, tamper-proof summaries of data, ensuring integrity and\ninteroperability. Clinicians access this data via dashboards, while patients retain control\nthrough smart contracts, enabling secure sharing with providers, researchers, and insurers.\n6.2 Data Management and Storage\n6.2.1 On-Chain vs. Off-Chain Storage\nOn-chain: Data is simply kept on blockchain. It offers stability and visibility yet has poor\nstorage costs and latency. Appropriate when dealing with small and criti cal data like consent\nlogs or alerts [75,76].\nOff-chain: Medical data (e.g., ECG waves, radiological studies) of the bulk is stored on a\ncloud or hospital database, and a hash or pointer is recorded on blockchain. This is a hybrid\nmodel that is balancing between scalability and security [77].\n6.2.2 Encryption and Hashing\nThe asymmetric cryptography used by blockchain is to guarantee confidentiality. Identifying\ndata and sensiti",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.11",
+      "chunk_id": "edfee3e24d6105841c638444a2d4da87501a2692"
+    },
+    {
+      "text": "model that is balancing between scalability and security [77].\n6.2.2 Encryption and Hashing\nThe asymmetric cryptography used by blockchain is to guarantee confidentiality. Identifying\ndata and sensitive health information of a patient are ciphered, and hashing functions (SHA -\n256, Keccak) ensure integrity that is not tampered with. Blockchain hashes prove authenticity\neven in the case of the loss of off-chain storage [78].\n6.2.3 Privacy-Preserving Techniques\nFurther techniques like zero -knowledge proofs, differential priva cy, and homomorphic\nencryption are under development to allow sharing of data without losing the privacy of\npatients. Such methods will guarantee adherence to privacy laws like the HIPAA and GDPR\n[79,80].\n6.3 Smart Contracts for RPM\nSmart contracts a re computerized codes on the blockchain that automate the common\nprocedures within the RPM systems:",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.11",
+      "chunk_id": "70c114a4f1659be272d1691a3e8c37aba7dad8ee"
+    },
+    {
+      "text": "6.3.1 Auto Alerts: In case patient measurements exceed certain predetermined levels (e.g.,\nblood pressure over 180/110 mmHg), an intelligent contract sen ds a message to the clinician\nand caregivers in real time [81].\n6.3.2 Consent Management: The smart use of contracts to provide permission to access or\nrevoke consent allows patients to manage the access to their data dynamically by making sure\nthat only authorized stakeholders can access it [82].\n6.3.3 Billing and Insurance Claims: Smart contracts can allow transparent and automated\nbilling and record healthcare services, which guarantee prompt reimbursements and minimize\nfraud [83].\n6.3.4 Access Control: There are multi-tiered access policies. As an example, clinicians can get\ncomplete health records but researchers can be limited to anonymized datasets [84].\nRPM systems become more secure, transparent, patient -centered, with the use of Io T,\nblockchain, and smart contracts.\n7. Advantages and Possible Influence.\n7.1 Security and Privacy Improvement.\nSecurity and privacy are the key issues in remote patient monitoring (RPM) systems because\npatient health data is incredibly sensitive and  can be easily stolen. Conventional centra",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.12",
+      "chunk_id": "a36e3df8b27491e7c40a024b269b2c9e5e94d8bc"
+    },
+    {
+      "text": "ivacy Improvement.\nSecurity and privacy are the key issues in remote patient monitoring (RPM) systems because\npatient health data is incredibly sensitive and  can be easily stolen. Conventional centralized\nhealthcare is prone to lack adequate protection mechanisms, which leads to unauthorized\naccess, hacking, and data breaches. The blockchain technology can help resolve these\nchallenges through a decentralized,  immutable, and cryptographically -secured data\ninfrastructure. The transactions or entries in the health records are encrypted and connected to\nthe previous one to form a tamper -evident ledger to avoid unauthorized amendments [8 5,86].\nMoreover, blockchain enables patient -centered privacy, where the end -user can provide or\ndeny access to their data using authorized or secret blockchain networks. This will be in\ncompliance with legal obligations under HIPAA, GDPR, and other data protection laws,\nimprove patient trust and compliance [87,88]. Cryptographic algorithms like the elliptic curve\ncryptography (ECC) and key management protocols can also be used to ensure the security of\ndata during transit and storage [ 89]. Trust in a patient has a direct effect on engagement and",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.12",
+      "chunk_id": "8053e49d3bc880a9fa70dc29c2a3eed1982992c5"
+    },
+    {
+      "text": "lliptic curve\ncryptography (ECC) and key management protocols can also be used to ensure the security of\ndata during transit and storage [ 89]. Trust in a patient has a direct effect on engagement and\nadherence in RPM programs. The transparency of blockchain enables patients to get a clear\nunderstanding of who accesses their records, when, and why, which enhances trust in the\nsystem and leads to adherence to treatment plans. In general , the strong security level and\nprivacy of blockchain offer reliable RPM systems that ensure safeguarding confidential\nhealth information and give the patient control over their information [9 0,91]. In the event of\nprivacy violations, data must be protected, and security measures should be implemented.\n7.2 Data Integrity and Interoperability.\nData protection has to be introduced in the case of privacy breaches, and security has to be\nprovided. Data integrity is the measure used to ensure the accuracy , completeness, and\nreliability of health information, whereas interoperability is the measure used to ensure\nreliability between various devices and systems. Different Internet of Medical Things (IoMT)",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.12",
+      "chunk_id": "8874aebca97299bc38a98b5fef6b720f805c902a"
+    },
+    {
+      "text": "devices, EHR systems, and healthcare providers can be  included in RPM systems, and data\nexchange turns out to be difficult [8 5,86]. The nature of blockchain ensures that there is data\nintegrity in its irreversible ledger. Records are cryptographically connected to the last record\nso any effort to modify historical record can be easily spotted [8 8,89]. The interoperability is\nalso encouraged with blockchain facilitating the use of standardized data formats and secure\nAPIs, which enables the smooth integration of heterogeneous platforms [9 2,93]. Smart\ncontracts eliminate the need to have central authorities, automate validation, share, and access\ncontrol, eliminating errors and delays in data exchange. The synchronization of real -time\nbetween systems makes sure that healthcare professionals are always e xposed to the latest\ninformation, so the decision-making is improved [90,94]. The credible data transfer facilitates\nprompt interventions in the management of chronic diseases and critical care. Interoperability\nbased on blockchain reduces risks linked t o disaggregated data, enhances efficiencies in\nworkflow, and enhances the cooperation between clinicians, labs and the patients",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.13",
+      "chunk_id": "8a543415534541ed27804adef31833c6cb217b92"
+    },
+    {
+      "text": "itical care. Interoperability\nbased on blockchain reduces risks linked t o disaggregated data, enhances efficiencies in\nworkflow, and enhances the cooperation between clinicians, labs and the patients. Integrity\nand interoperability enable blockchain to turn RPM into a unified ecosystem with the ability\nto enable sophisticated analytics, personalized care, and coordinated treatment plans [86,91].\n7.3 Decision Making and Real-time Analytics.\nRPM creates continuous health information flows that may be used to predict analytics and\npreemptive care. Conventional systems are kno wn to be associated with delays,\nfragmentation of datasets and privacy issues, which makes them limited in clinical decision\nmaking [85,86]. Blockchain can be used to overcome these shortcomings because it offers\nsafe and transparent real -time data aggre gation and analysis. IoMT devices continuously\nmeasure vital parameters, i.e., heart rate, blood pressure, glucose and oxygen saturation, and\nstore them on the blockchain [9,10]. Smart contracts may also automatically check these\nentries and perform warnin gs in case the values are too high, allowing clinicians to act as\nquickly as possible. This active practic",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.13",
+      "chunk_id": "cbb3d98697e8b4d650790d971c670e2ae175a70a"
+    },
+    {
+      "text": "ckchain [9,10]. Smart contracts may also automatically check these\nentries and perform warnin gs in case the values are too high, allowing clinicians to act as\nquickly as possible. This active practice minimizes negative events and facilitates preventive\nmedical care [8 8,92]. Also, blockchain provides predictive analytics data quality. High -\nfidelity AI and machine learning algorithms can analyze immutable datasets with high levels\nof security to identify patterns, predict disease escalation and optimize treatment plans\nwithout invading privacy [90,91]. Blockchain facilitates evidence-based decision-making and\nimproves the precision of clinical predictions by providing a means to achieve a secure multi-\nstakeholder collaboration. Combining blockchain and real -time analytics will make RPM an\nactive, rather than a passive, clinical decision supp ort system that will enable healthcare\nproviders to provide timely, personalized, and efficient care [89,91].\n7.4 Regulatory Compliance and Auditability.\nThe concept of regulatory compliance and auditability is essential in healthcare to ensure the\nrights of patients, transparency, and compliance with legal standards (including HIPAA,\nGDPR",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.13",
+      "chunk_id": "2e6d809d01a06f2748785d5410304e454c9ba752"
+    },
+    {
+      "text": "uditability.\nThe concept of regulatory compliance and auditability is essential in healthcare to ensure the\nrights of patients, transparency, and compliance with legal standards (including HIPAA,\nGDPR, and national health policies) [8 5,88]. The nature of blockchain supports compliance,\nas it offers auditing trails, which cannot be altered, and governance mechan isms that are\ntransparent. Any access, alteration or transfer of data is logged forever and can be verified\nand checked by auditors or other regulatory authorities [8 6,89]. Fine-grained access control,\nwhich can be configured through smart contracts, is  also implemented in blockchain, which\nallows patients to specify who has access to their data and under what circumstances. These",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.13",
+      "chunk_id": "f2693c191c36d46cf7277fd5ccae358038045e50"
+    },
+    {
+      "text": "consent management capabilities are in line with privacy rules and help in building patient\nconfidence [87,90]. Decentralized storage reduces the usage of centralized servers, which are\neasy to access and therefore prone to breaches and regulatory fines. Auditability is applicable\nto reporting, anomaly detection, and risk management. Any record can be tracked to its\norigin, co mpliance can be checked, and abnormalities can be traced through an efficient\nprocess by regulators and healthcare organizations [9 1,92]. With compliance integrated into\nthe blockchain infrastructure, organizations can simplify operations, lessen adminis trative\nloads and hold accountability.\n8. Challenges and Limitations\nEven though blockchain can be used in remote patient monitoring (RPM) with transformative\npotential, various technical, organizational, and regulatory barriers restrict its implementation\nin the medical field. These limitations are essential issues to consider to achieve secure,\nefficient, and practical implementation of blockchain -enabled RPM systems. This section\nexplains the key issues, solution to them, and gaps in research.\n8.1 The scalability of Blockchain to High-frequency RPM Data.",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.14",
+      "chunk_id": "ed927a66d2ca39b1d66785191c3d8f449403f1ed"
+    },
+    {
+      "text": "practical implementation of blockchain -enabled RPM systems. This section\nexplains the key issues, solution to them, and gaps in research.\n8.1 The scalability of Blockchain to High-frequency RPM Data.\nThe RPM creates the constant flow of high -frequency signals of the IoMT devices such as\nvital signs, ECG signals, glucose measurements, and oxygen saturation. Blockchain\nnetworks, and especially Proof-of-Work (PoW) models, have poor transaction throughput and\nblock size tolerance, which may induce delays, network congestion, and a heavy storage\nburden when making direct on -chain storage of raw patient data [9 5,96]. The possible\nsolutions are: Off -chain storage: Large datasets (which need integrity and traceability) are\nstored off-chain and the hash references are recorded in the blockchain [9 7]. Sidechains and\nsharding: Data processing should be parallelized to enhance the transaction  throughput and\ndecrease bottlenecks [98]. Hybrid blockchain systems: Embark on uniting the two to achieve\na balance between scalability, privacy, and transparency [9 5,99]. With these solutions,\nresearch gaps are still pertinent in the case of assessi ng actual performance under the heavy\nload of w",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.14",
+      "chunk_id": "eeb2f1217ff9b180bb1029e7680d4d54838ea258"
+    },
+    {
+      "text": "chieve\na balance between scalability, privacy, and transparency [9 5,99]. With these solutions,\nresearch gaps are still pertinent in the case of assessi ng actual performance under the heavy\nload of work initiated by high -frequency RPM and in the case of making sure that the large\nflows of data do not interfere with the performance of blockchains or the clinical decision -\nmaking.\n8.2 Energy and Computational requirements.\nBlockchain and POW blocks in particular, the verification of a transaction demands a lot of\ncomputational power that is already very energy -consuming and carbon -intensive. This may\nbe a significant issue to healthcare facilities that hav e insufficient facilities in terms of\ninfrastructure and budgets [9 7,100]. The possible solutions are: Energy efficient consensus:\nProof-of-Stake (PoS) or Practical Byzantine Fault Tolerance (PBFT) uses less computational\nenergy to achieve security [9 8,101]. Edge or cloud integration: It is possible to transfer\ncomputational tasks to edge/cloud servers and reduce the local energy needs as well as\nenhance performance [10 2]. Further studies to determine the long -term sustainability, cost -\neffectiveness, and environmental im",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.14",
+      "chunk_id": "1ebfbd465665c8baf440136a4bb97331819a081c"
+    },
+    {
+      "text": "ks to edge/cloud servers and reduce the local energy needs as well as\nenhance performance [10 2]. Further studies to determine the long -term sustainability, cost -\neffectiveness, and environmental impact of blockchain -based RPM systems, especially in\nresource-limited settings, are required.",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.14",
+      "chunk_id": "163a9e6db101afdebe0e3c3b006e5a4ec9b44da8"
+    },
+    {
+      "text": "8.3 Regulatory, Legal and Ethical Hurdles.\nThe data in the healthcare sector is highly regulated and private (e.g., HIPAA, GDPR). The\nimmutability of blockchain, one of its fundamental characteristics, which guarantees the\nintegrity of data, may be inconsistent with the legislative requirements of making changes or\nremoving patient records [ 99,103]. The data ownership, consent, and f air access to\nblockchain-powered RPM solutions are also ethical issues. Potential solutions: Smart\ncontracts: Privacy -preserving smart contracts allow access to the information without\nbreaching privacy [104]. Permissioned blockchains: Only authoriz ed stakeholders can access\nthem and ensure compliance [10 5]. Sandbox testing of regulations: Permits regulated\nexperimentation [10 8]. In spite of these, the harmonization of international rules and the\nmulti-jurisdictional compliance are still the important gaps in research.\n8.4 Clinical Practice: Resistance to Adoption.\nSome of the factors that may lead healthcare professionals to be resistant to the adoption of\nblockchain are disrupted workflows, lack of familiarity with technology, and perceived\ncomplexity of implementation [10 6]. Another aspect, wh",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.15",
+      "chunk_id": "82253ac0d068d72395ffa82aa0fe1bac8e6b3867"
+    },
+    {
+      "text": "althcare professionals to be resistant to the adoption of\nblockchain are disrupted workflows, lack of familiarity with technology, and perceived\ncomplexity of implementation [10 6]. Another aspect, which might be raised by clinicians, is\nthe cost-benefit ratio of the integration of blockchain in the current RPM programs. Potential\nsolutions: Education and awareness: Educate clinicians on the advantage s of blockchain and\nits application [10 7]. Fluent EHR integration: Reduce the workflow distractions by\nguaranteeing interoperability with the current systems [9 5,104]. Stakeholder involvement:\nProve clinical results to encourage adoption [10 8]. Future studies ought to examine\nbehavioral, organizational, and technological barriers to adoption and come up with evidence-\nbased approaches to enhance clinician acceptance.\n9. Future Perspectives\nAlthough the integration of blockchain in remote patient monitoring (RPM) is in its early\nstages, the integration of new technologies with the innovative healthcare paradigms is open\nto immense possibilities. This part discusses the potentials of the block chain to transform\nwith technological assimilation, centrally on patients, and the unificat",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.15",
+      "chunk_id": "2d4f0b21255fb2ced9afd4b380dac4541e4ca9de"
+    },
+    {
+      "text": "ative healthcare paradigms is open\nto immense possibilities. This part discusses the potentials of the block chain to transform\nwith technological assimilation, centrally on patients, and the unification of policies\nworldwide to form the future of healthcare ecosystems (table 3).\n9.1 Blockchain + AI/ML to Predictive Healthcare.\nRPM incorporation of blockchain with artificial intelligence (AI) and machine learning (ML)\nhas a transformative potential. Continuous streams of high -frequency patient data (hear\nrhythm, oxygen level, or glucose level) can be analyzed by AI/ML algorithms to predict the\nworsening of health or lack of therapy adherence. Nonetheless, the quality and credibility of\ndata is very important to the AI models. Blockchain ensures that only authentic and\nimmutable data is utilized in making predictive models because it offers audit trails and da ta\nprovenance [1 09,110]. As an example, cardiovascular RPM, ML models can predict\narrhythmia, and blockchain can ensure the integrity and origin of ECG data across\ninstitutions. This two -sided solution may boost clinical confidence in AI suggestions , which\nis usually compromised by fears of bias and unverified inputs. New ",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.15",
+      "chunk_id": "3e98bbaaf02c45d51bf5e98800471ee17aef5af0"
+    },
+    {
+      "text": "tegrity and origin of ECG data across\ninstitutions. This two -sided solution may boost clinical confidence in AI suggestions , which\nis usually compromised by fears of bias and unverified inputs. New solutions like federated\nlearning on blockchain networks allow training AI at hospitals without having to centralize",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.15",
+      "chunk_id": "c1ad3f3d8438f2946a6a2193a4c8e41193abcc2a"
+    },
+    {
+      "text": "sensitive data, thereby maintaining privacy and reducing waste t hrough maximizing learning.\nSmart contracts might be used, in the future, to facilitate self-execution of clinical alerts using\nblockchain-AI ecosystems. As an example, an impending respiratory failure in a COPD\npatient is detected by predictive analytics,  a blockchain -based contract can be set to\nautomatically alert clinicians, initiate telemedicine consultations or modify therapy based on\npre-established safety limits. Nevertheless, several gaps in critical research exist, namely, the\nability to explain A I algorithms in regulated settings and their natural fusion into the\nworkflow of physicians.\n9.2 Cloud and Edge computing interoperability.\nBlockchain alone does not lend itself to the storage of the large, high -frequency data streams\ncharacteristic of RPM. In this case, the connection with the cloud and edge computing is\nessential. Preliminary analysis (e.g., noise -filtering or anomaly detection) can be done near\nthe patient with edge devices (e.g. wearables or bedside monitors) to minimize transmission\ndelays. The processed data may then be attached to blockchain ledgers whereas bulk storage\nand advanced anal",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.16",
+      "chunk_id": "399a0a14ac41cba1391888f53c5a79f0af37106e"
+    },
+    {
+      "text": "the patient with edge devices (e.g. wearables or bedside monitors) to minimize transmission\ndelays. The processed data may then be attached to blockchain ledgers whereas bulk storage\nand advanced analytics are handled by cloud infrastructures [11 1,112]. The hybrid design\nguarantees the real-time responsiveness which is a fundamental requiremen t in an emergency\nmonitoring system and blockchain guarantees authenticity and traceability of the data sent\nout. As an example, algorithmic functions may reveal whether a patient has A -fibrillation or\nnot by using the edges, whereas blockchain can assure medico-legal and clinical auditing of\nthe detection event. In addition, cloud -blockchain integration facilitates a multi -stakeholder\ninformation sharing where providers, insurers and researchers can work together without\ninfringing on the privacy of patients. However, such issues as latency of cross-cloud systems,\nedge level security vulnerabilities, and the excessive price of hybrid infrastructures remain\nunsolved. The standardized APIs, integration that is FHIR -compliant and scalable\nmiddleware are the ar eas that should be a part of the future research to acquire global\ninteroperabil",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.16",
+      "chunk_id": "8ff187bb10d376fe94a57b006403074fa3a561e8"
+    },
+    {
+      "text": "ructures remain\nunsolved. The standardized APIs, integration that is FHIR -compliant and scalable\nmiddleware are the ar eas that should be a part of the future research to acquire global\ninteroperability.\n9.3 Models of Patient-Centered Healthcare.\nThe conventional system of healthcare is mostly provider -centered in which institutions have\nthe key to medical data. Blockch ain provides a paradigm shift to patient -centered models\nwith individuals being in the center of RPM ecosystems. It is possible to use smart contracts\nthat allow patients to choose to give or take away access to their records through blockchain -\nenabled ide ntity management and provide transparency and autonomy [11 3]. Rewards,\nincluding a token-based system, can help to motivate the patient to follow the RPM protocols.\nAs an illustration, an insurant who is a diabetic patient regularly relaying the glucose d ata\nthrough blockchain -enabled devices might be offered insurance discounts or digital health\ncredits. Not only do such mechanisms enhance compliance, but also active participation of\npatients in disease management. Ethically, this model is consistent with  such principles like\nautonomy and justice, and gi",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.16",
+      "chunk_id": "8b43c729145f73ab43c8f48ef29892048f5f10eb"
+    },
+    {
+      "text": "only do such mechanisms enhance compliance, but also active participation of\npatients in disease management. Ethically, this model is consistent with  such principles like\nautonomy and justice, and gives patients an opportunity to co -decide on how their data are\nused in the clinical care or research. Nevertheless, there are still significant gaps in the form\nof the digital literacy gap, the threat of ov erloading patients with technical tasks, and\nequitable access to blockchain -based RPM based on socio -economic factors. The challenges\nwill need to be addressed to have an inclusive transformation in healthcare.",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.16",
+      "chunk_id": "dd098ededb6aa330a37b96c57d7804eddd906866"
+    },
+    {
+      "text": "9.4 Global Standards and Policy formation.\nOne of the biggest obstacles to the implementation of blockchain in healthcare is the absence\nof unified policies and international regulations. Although blockchain immutability increases\ndata integrity, it can be contradictory to laws like the EU General  Data Protection Regulation\n(GDPR) that require the right to the erasure of data [11 4]. And similarly, the U.S. legislation\nsuch as HIPAA focuses on privacy without being aimed at the unchangeable distributed\nregisters. The standardization of global inter operability is a priority therefore. The protocols\nin the exchange of cross -border RPM data, principles of smart contract governance, and\nmechanisms in case of liability in case of automated decision -making should be defined by\npolicy initiatives. Pilots w ith blockchains can be conducted in regulatory sandboxes where\ncontrolled conditions are provided to allow policymakers and industries to discover the real\npractical challenges prior to large -scale use [11 5]. Such international organizations as the\nWorld Health Organization (WHO) and ISO might be key to aligning guidelines, avoiding a\nfragmented implementation approach, and making",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.17",
+      "chunk_id": "7db463149e843820e60d8cff964d2d8814783024"
+    },
+    {
+      "text": " large -scale use [11 5]. Such international organizations as the\nWorld Health Organization (WHO) and ISO might be key to aligning guidelines, avoiding a\nfragmented implementation approach, and making blockchain -enabled RPM scalable and\nsustainable on a global level.\nTable 3: Future Perspectives in Blockchain -Enabled RPM; This table outlines future\ndirections and research priorities for blockchain -enabled remote patient  monitoring. It\nincludes emerging applications, potential challenges, and opportunities for standardization,\nscalability, and policy development. The table emphasizes how blockchain can drive\ninnovation in secure data sharing and personalized digital health.\nFuture Direction Potential Benefits Research Opportunities\nBlockchain +\nAI/ML\nTrusted predictive analytics,\nearly alerts, reduced clinical\nrisk\nFederated learning, explainable AI\nfor regulated settings [109,110]\nBlockchain +\nCloud/Edge\nIntegration\nReal-time processing, low\nlatency, secure data\nprovenance\nFHIR-compliant APIs, middleware\ndesign, hybrid security testing\n[111,112]\nPatient-Centered\nModels\nEnhanced autonomy,\nengagement, incentive -driven\nadherence\nToken economics, addressing digital\ndivide, ethics ",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.17",
+      "chunk_id": "b3152f5249a24118bae2645ea1c1aa57ec9090b3"
+    },
+    {
+      "text": "pliant APIs, middleware\ndesign, hybrid security testing\n[111,112]\nPatient-Centered\nModels\nEnhanced autonomy,\nengagement, incentive -driven\nadherence\nToken economics, addressing digital\ndivide, ethics of patient control [113]\nGlobal Standards &\nPolicy\nLegal certainty, cross -border\nRPM exchange, regulatory\nalignment\nHarmonization of GDPR/HIPAA\nwith blockchain, liability frameworks\n[114,115]\n10. Conclusion\nRemote Patient Monitoring has already proven its value in improving healthcare delivery,\nparticularly for chronic disease management, post -discharge care, and elderly populations.\nYet, the true potential of RPM remains limited by persistent challenges in data security,\nprivacy, int eroperability, and scalability. Blockchain provides a powerful solution by\nensuring tamper -proof data storage, transparent audit trails, and patient -controlled access\nthrough smart contracts. This integration enables a more reliable, interoperable, and eth ically\nsound framework for digital health systems.",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.17",
+      "chunk_id": "64c52a2bb222413921d3d2b099b2da691acd49d0"
+    },
+    {
+      "text": "Looking ahead, the synergy of blockchain with artificial intelligence, cloud -edge computing,\nand IoT can further strengthen predictive analytics and personalized interventions. For\nsuccessful large-scale adoption, however, attention must be given to addressing scalability,\nregulatory alignment, and clinician readiness. Establishing global standards and healthcare -\nspecific blockchain frameworks will be key to ensuring interoperability and policy\ncompliance.\nIn conclusion, blockchain-enabled RPM represents not just an incremental improvement but a\nparadigm shifts in healthcare data management. By bridging technological innovation with\npatient-centred care, it has the potential to transform digital heal th ecosystems into more\nsecure, efficient, and equitable systems worldwide.\nREFERENCES:\n1. Raza S, et al. Remote patient monitoring: A review of current technology and future\ndirections. J Med Syst. 2020;44(11):187. doi:10.1007/s10916-020-01633-3\n2. Omboni S, McManus RJ, Bosworth HB, Chappell LC, Green BB, Kario K, et al.\nEvidence and recommendations on the use of telemedicine for the management of\narterial hypertension: An international expert position paper. Hypertension.\n2020;76(",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.18",
+      "chunk_id": "fd01a0c29766bd13d905c1a4ad3d57e0f6a34993"
+    },
+    {
+      "text": "appell LC, Green BB, Kario K, et al.\nEvidence and recommendations on the use of telemedicine for the management of\narterial hypertension: An international expert position paper. Hypertension.\n2020;76(5):1368-83. doi:10.1161/HYPERTENSIONAHA.120.15066\n3. Inglis SC, Clark RA, Dierckx R, Prieto -Merino D, Cleland JGF. Structured telephone\nsupport or telemonitoring programmes for patients with chronic heart failure.\nCochrane Database Syst Rev.  2015;2015(10):CD007228.\ndoi:10.1002/14651858.CD007228.pub3\n4. Keesara S, Jonas A, Schulman K. Covid -19 and h ealth care’s digital revolution. N\nEngl J Med. 2020;382(23):e82. doi:10.1056/NEJMp2005835\n5. Kruse CS, Smith B, Vanderlinden H, Nealand A. Telehealth and patient satisfaction:\nA systematic review and narrative analysis. BMJ Open. 2020;10(8):e036704.\ndoi:10.1136/bmjopen-2019-036704\n6. Al-Janabi S, Al -Shourbaji I, Hammoudeh M, Al -Sarawi S, Abualkishik A,\nAlshamrani O, et al. Security and privacy challenges in Internet of Medical Things: A\nsystematic review. Future Gener Comput Syst. 2021;125:162 -\n77.doi:10.1016/j.future.2021.03.020\n7. Hasselgren A, Kralevska K, Gligoroski D, Pedersen SA, Faxvaag A. Blockchain in\nhealthcare and health sci",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.18",
+      "chunk_id": "096908f3f7faf41ace551a0a24dd2a3fa5d21a20"
+    },
+    {
+      "text": "tematic review. Future Gener Comput Syst. 2021;125:162 -\n77.doi:10.1016/j.future.2021.03.020\n7. Hasselgren A, Kralevska K, Gligoroski D, Pedersen SA, Faxvaag A. Blockchain in\nhealthcare and health sciences: A scoping review. Int J Med Inform.\n2020;134:104040. doi:10.1016/j.ijmedinf.2019.104040\n8. Agbo CC, Mahmoud QH, Eklund JM.  Blockchain technology in healthcare: A\nsystematic review. Healthcare (Basel). 2019;7(2):56. doi:10.3390/healthcare7020056\n9. Rathee G, Sharma A, Saini H. A secure framework for health care data using\nblockchain and cloud -based services. IEEE Trans Netw Sci E ng. 2021;8(2):1127-37.\ndoi:10.1109/TNSE.2020.3035656\n10. Dwivedi AD, Srivastava G, Dhar S, Singh R. A decentralized privacy -preserving\nhealthcare blockchain for IoT. Sensors (Basel). 2019;19(2):326.\ndoi:10.3390/s19020326",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.18",
+      "chunk_id": "ae581651494a2aba56e8d6a165dc57baf836aa9a"
+    },
+    {
+      "text": "11. Piwek L, Ellis DA, Andrews S, Joinson A . The rise of consumer health wearables:\nPromises and barriers. PLoS Med. 2018;15(3):e1001953.\ndoi:10.1371/journal.pmed.1001953\n12. Steinhubl SR, Topol EJ. Digital medicine, on its way to being just plain medicine.\nNPJ Digit Med. 2018;1:20175. doi:10.1038/s41746-017-0022-8\n13. Wang L, Yan W, Chen Z, Luo H, Zhu Y. Remote patient monitoring and digital\ntherapeutics: Opportunities and challenges. NPJ Digit Med. 2023;6(1):45.\ndoi:10.1038/s41746-023-00796-0\n14. Wosik J, Fudim M, Cameron B, et al.  Telehealth transformation: COVID-19 and the\nrise of virtual care. J Am Med Inform Assoc.  2020;27(6):957–962.\ndoi:10.1093/jamia/ocaa067\n15. Adler-Milstein J, Nong P, Friedman CP. The impact of interoperability on health care\ncosts and outcomes. Health Aff (Millwood). 2023;42(1):43 -51.\ndoi:10.1377/hlthaff.2022.00418\n16. Greenwood DA, Gee PM, Fatkin KJ, Peeples M. A systematic review of remote\npatient monitoring  in diabetes care. J Diabetes Sci Technol. 2018;12(1):1 -12.\ndoi:10.1177/1932296817697117\n17. Omboni S, McManus RJ, Bosworth HB, Chappell LC, Green BB, Kario K, et al.\nEvidence and recommendations on the clinical use of telemedicine for hypert",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.19",
+      "chunk_id": "892a54b4b19e3bb74ecfb2b052925d787ca2be66"
+    },
+    {
+      "text": "2018;12(1):1 -12.\ndoi:10.1177/1932296817697117\n17. Omboni S, McManus RJ, Bosworth HB, Chappell LC, Green BB, Kario K, et al.\nEvidence and recommendations on the clinical use of telemedicine for hypertension\nmanagement. Hypertension. 2020;76(5):1368 -83.\ndoi:10.1161/HYPERTENSIONAHA.120.15066\n18. Rasekaba TM, Lim WK, Crawford J, Naughton MT. Telehealth interventions for\nCOPD: A systematic review. Chest. 2020;158(6):2532 -44.\ndoi:10.1016/j.chest.2020.07.006\n19. Bashi N, Karunanithi M, Fatehi F, Ding H, Walters D. Remote monitoring of patients\nwith heart failure: An overview. J Med Internet Res. 2019;21(1):e11.\ndoi:10.2196/jmir.9091\n20. Adly AS, Adly MS, Adly AS. Telemedicine in the COVID -19 pandemic: A narrative\nreview. Open Med (Wars). 2021;16(1):762-71. doi:10.1515/med-2021-0304\n21. Webster P. Virtual health care in the era of COVID -19. Lancet.\n2020;395(10231):1180-1. doi:10.1016/S0140-6736(20)30818-7\n22. Tuckson RV, Edmunds M, Hodgkins ML. Telehealth. N Engl J Med.\n2017;377(16):1585-92. doi:10.1056/NEJMsr1503323\n23. Kruse CS, Smith B, Vanderlinden H, Nealand A. Security techniques for remote\npatient monitoring systems. JMIR Med Inform. 2017;5(4):e21.\ndoi:10.2196/medinform.6832\n24",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.19",
+      "chunk_id": "34e29e8ec80bcb6fa93ec4ffdd6dce83cdb80312"
+    },
+    {
+      "text": "92. doi:10.1056/NEJMsr1503323\n23. Kruse CS, Smith B, Vanderlinden H, Nealand A. Security techniques for remote\npatient monitoring systems. JMIR Med Inform. 2017;5(4):e21.\ndoi:10.2196/medinform.6832\n24. Bashshur R, Doarn CR, Frenk JM, Kvedar JC, Woolliscroft JO. Telemedicine  and\nhealth policy. Telemed J E Health. 2020;26(9):108-17. doi:10.1089/tmj.2019.0252\n25. Omboni S, Padwal RS, Alessa T, Benczúr B, Green BB, Kario K, et al. The\nworldwide impact of telemedicine during COVID -19. J Clin Hypertens (Greenwich).\n2021;23(4):575-81. doi:10.1111/jch.14205\n26. Ravi V, Ahn G, Mishra R. Blockchain for secure healthcare data exchange. IEEE\nAccess. 2021;9:70930-46. doi:10.1109/ACCESS.2021.3074475",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.19",
+      "chunk_id": "26c2527f8851860ae2a9a65866d156aa4d88342c"
+    },
+    {
+      "text": "27. Albahri OS, Zaidan AA, Albahri AS, Zaidan BB, Abdulkareem KH, Al -Qaysi ZT, et\nal. Real -time remote -health monitoring systems: A review. Comput Methods\nPrograms Biomed. 2018;157:155-87. doi:10.1016/j.cmpb.2018.01.012\n28. World Health Organization. Global strategy on digital health 2020 –2025. Geneva:\nWHO; 2021. Available from:\nhttps://www.who.int/publications/i/item/9789240020924\n29. Ahn D, Lee J. Wearable devices in healthcare: Opportunities and challenges. Sensors\n(Basel). 2021;21(15):5145. doi:10.3390/s21155145\n30. Zhang X, Wang W, Chen L.\nBlockchain-empowered secure sharing of medical data: A review.\nIEEE Trans Emerg Top Comput.2022;10(4):1764 –1777.\ndoi:10.1109/TETC.2020.2996982\n31. Casino F, Dasaklis TK, Patsakis C. A systematic lit erature review of blockchain -\nbased applications: Current status, classification and open issues. Telemat Inform.\n2019;36:55-81. doi:10.1016/j.tele.2018.11.006\n32. Yaqoob I, Salah K, Jayaraman R, Al -Hammadi Y. Blockchain for healthcare data\nmanagement: Opportunities, challenges, and future recommendations. Neural Comput\nAppl. 2021;33:1597-611. doi:10.1007/s00521-020-05462-8\n33. Zhang P, Walker MA, White J, Schmidt DC, Lenz G. Metrics for a",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.20",
+      "chunk_id": "8d8ce2dd9419ad5c905a8afa1e831b4ce1f3b61c"
+    },
+    {
+      "text": "nagement: Opportunities, challenges, and future recommendations. Neural Comput\nAppl. 2021;33:1597-611. doi:10.1007/s00521-020-05462-8\n33. Zhang P, Walker MA, White J, Schmidt DC, Lenz G. Metrics for assessing\nblockchain-based healthcare decentralized apps. Proc IEEE 19th Int Co nf e -Health\nNetworking, Applications and Services (Healthcom). 2017:1 -4.\ndoi:10.1109/HealthCom.2017.8210848\n34. Zalba A, Castro J, Quiros A.\nSecure medical data access using decentralized architectures.\nComput Methods Programs Biomed.2021;208:106246.\ndoi:10.1016/j.cmpb.2021.106246\n35. Xia Q, Sifah EB, Asamoah KO, Gao J, Du X, Guizani M. MeDShare: Trust -less\nmedical data sharing among cloud service providers via blockchain. IEEE Access.\n2017;5:14757-67. doi:10.1109/ACCESS.2017.2730843\n36. Chen Y, Ding S, Xu Z, Zheng H, Yang S. Blockchain -based medical records secure\nstorage and sharing. J Med Syst. 2019;43(1):5. doi:10.1007/s10916-018-1121-4\n37. Raghavendra R, Shobana MK. Blockchain for medical data sharing with fine -grained\naccess control. Health Technol (Berl). 2020;10(6):1379 -88. doi:10.1007/s12553-020-\n00427-2\n38. Wang S, Ouyang L, Yuan Y, Ni X, Han X, Wang FY. Blockchain -enabled smart\ncontracts: A",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.20",
+      "chunk_id": "5b515e064819cbf571a1e67d1a061f22942b9eb8"
+    },
+    {
+      "text": "ith fine -grained\naccess control. Health Technol (Berl). 2020;10(6):1379 -88. doi:10.1007/s12553-020-\n00427-2\n38. Wang S, Ouyang L, Yuan Y, Ni X, Han X, Wang FY. Blockchain -enabled smart\ncontracts: Architecture, applications, and future trends. IEEE Trans Syst Man Cybern\nSyst. 2019;49(11):2266-79. doi:10.1109/TSMC.2019.2895123\n39. Griggs KN, Ossipova O, Kohlios CP, Baccarini AN, Howson EA,  Hayajneh T.\nHealthcare blockchain system using smart contracts for secure automated remote\npatient monitoring. J Med Syst. 2018;42(7):130. doi:10.1007/s10916-018-0982-x\n40. Vazirani AA, O’Donoghue O, Brindley D, Meinert E. Implementing blockchains for\nefficient health care: Systematic review. J Med Internet Res. 2019;21(2):e12439.\ndoi:10.2196/12439",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.20",
+      "chunk_id": "7b080f03e81498fcd12482e2c5d79fc34dfeb5f2"
+    },
+    {
+      "text": "41. Kuo TT, Kim HE, Ohno -Machado L. Blockchain distributed ledger technologies for\nbiomedical and health care applications. J Am Med Inform Assoc. 2017;24(6):1211 -\n20. doi:10.1093/jamia/ocx068\n42. Gaurav A, Kotecha K, Patel S. Security and privacy of electronic health records using\nblockchain: A survey. ICT Express. 2021;7(2):162-8. doi:10.1016/j.icte.2020.09.002\n43. Esposito C, De Santis A, Tortora G, Chang H, Choo KK. Blockchai n: A panacea for\nhealthcare cloud-based data security and privacy? IEEE Cloud Comput. 2018;5(1):31-\n7. doi:10.1109/MCC.2018.011791712\n44. Shahnaz A, Qamar U, Khalid A. Using blockchain for electronic health records. IEEE\nAccess. 2019;7:147782-95. doi:10.1109/ACCESS.2019.2946373\n45. Liang X, Shetty S, Zhao J, Li D, Liu J, Li N. Integrating blockchain for data sharing\nand collaboration in mobile healthcare applications. Proc IEEE 28th Annu Int Symp\nPersonal, Indoor, and Mobile Radio Communications (PIMRC). 2017:1 -5.\ndoi:10.1109/PIMRC.2017.8292361\n46. Al Omar A, Bhuiyan MZA, Basu A, Kiyomoto S, Rahman MS. Privacy -friendly\nplatform for healthcare data sharing based on blockchain technology. Future Gener\nComput Syst. 2019;95:511-21. doi:10.1016/j.future.201",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.21",
+      "chunk_id": "c02fc01792bd5b6e7c8370c599dcda717d1e9252"
+    },
+    {
+      "text": "A, Bhuiyan MZA, Basu A, Kiyomoto S, Rahman MS. Privacy -friendly\nplatform for healthcare data sharing based on blockchain technology. Future Gener\nComput Syst. 2019;95:511-21. doi:10.1016/j.future.2019.01.012\n47. Nakamoto S . Bitcoin: A peer -to-peer electronic cash system. 2008. Available from:\nhttps://bitcoin.org/bitcoin.pdf\n48. Saleh F. Blockchain without waste: Proof -of-Stake. Rev Financ Stud.\n2021;34(3):1156-90. doi:10.1093/rfs/hhaa075\n49. Engelhardt MA. Hitching healthcare to th e chain: An introduction to blockchain\ntechnology in the healthcare sector. TechnolInnov Manag Rev. 2017;7(10):22 -34.\ndoi:10.22215/timreview/1111\n50. Hyperledger. Hyperledger Fabric: A distributed operating system for permissioned\nblockchains. 2020. Available from: https://www.hyperledger.org/use/fabric\n51. Khezr S, Moniruzzaman M, Yassine A, Benlamri R. Blockchain technology in\nhealthcare: A comprehensive review and directions for future research. Appl Sci.\n2019;9(9):1736. doi:10.3390/app9091736\n52. Buterin V. A next -generation smart contract and decentralized application platform.\nEthereum White Paper. 2014. Available from: https://ethereum.org/en/whitepaper/\n53. Radanović I, Likić R. Opportuniti",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.21",
+      "chunk_id": "e209cb4714aa8c109dc0acf90a615607ef4fa866"
+    },
+    {
+      "text": "terin V. A next -generation smart contract and decentralized application platform.\nEthereum White Paper. 2014. Available from: https://ethereum.org/en/whitepaper/\n53. Radanović I, Likić R. Opportunities for use of blockchain technology in medicine.\nAppl Health Econ Health Policy. 2018;16(5):583-90. doi:10.1007/s40258-018-0412-8\n54. Pilkington M. Blockchain technology: Principles and applications. In: Olleros FX,\nZhegu M, editors. Research Handbook on Digital Transformations. Edward Elgar\nPublishing; 2016. p. 225-53. doi:10.4337/9781784717766.00019\n55. Azaria A, Ekblaw A, Vieira T, Lippman A. MedRec: Using blockchain for medical\ndata access and permission management. Proc IEEE Open Secure Design Conf.\n2016:1-13. doi:10.1109/MedRec.2016.8260895\n56. Roehrs A, da Costa CA, Righi R da RS, da Silva VF. Personal health records: A\nsystematic literature review. J Med Internet Res. 2017;19(1):e13.\ndoi:10.2196/jmir.5876",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.21",
+      "chunk_id": "c0e14d179e4ea3e15e290ba75155d434af28fdd3"
+    },
+    {
+      "text": "57. McFarlane C, Beer M, Brown J, Prendergast N. TrialChain: A blockchain platform\nfor clinical trial data integrity. Blockchain Health c Today. 2018;1:1 -12.\ndoi:10.30953/bhty.v1.11\n58. Benchoufi M, Ravaud P. Blockchain technology for improving clinical research\nquality. Trials. 2017;18:335. doi:10.1186/s13063-017-2035-z\n59. Maslove DM, Klein J, Brohman K, Martin P. Using blockchain technology to manage\nclinical trials data: A proof -of-concept study. JMIR Med Inform. 2018;6(4):e11949.\ndoi:10.2196/11949\n60. IBM Blockchain. Blockchain solutions for supply chain in healthcare. IBM White\nPaper. 2019. Available from: https://www.ibm.com/blockchain/solutions/supply-chain\n61. MediLedger Project. MediLedger network for pharmaceutical supply chains.\nPharmaLedger Report. 2022. Available from: https://www.mediledger.com/\n62. Rehman MH, Salah K, Damiani E, Svetinovic D.\nTowards block chain-based reputation -aware federated learning for healthcare.\nInf Process Manag.2022;59(3):102881.\ndoi:10.1016/j.ipm.2022.102881\n63. Gondal I, Xu Y, Rahman A.\nA systematic survey of blockchain -based healthcare solutions: Architecture and\nchallenges.\nHealth Inf Sci Syst.2021;9:15.\ndoi:10.1007/s13755-021-00157",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.22",
+      "chunk_id": "c9b0004e4d74c2d7038f41cec5c0b70ae86d80a5"
+    },
+    {
+      "text": "/j.ipm.2022.102881\n63. Gondal I, Xu Y, Rahman A.\nA systematic survey of blockchain -based healthcare solutions: Architecture and\nchallenges.\nHealth Inf Sci Syst.2021;9:15.\ndoi:10.1007/s13755-021-00157-z\n64. Griggs KN, Ossipova O, Kohlios CP, Baccarini AN, Howson EA, Hayajneh T.\nHealthcare b lockchain system using smart contracts for secure automated remote\npatient monitoring. J Med Syst. 2018;42(7):130. doi:10.1007/s10916-018-0982-x\n65. Nkenyereye L, Ahmed E, Sang G.\nPrivacy-preserving IoT healthcare data sharing using distributed ledger.\nSensors (Basel).2020;20(21):6123.\ndoi:10.3390/s20216123\n66. Linn LA, Koo MB. Blo ckchain for health data and its potential use in health IT and\nhealth care -related research. ONC/NIST Report. 2021. Available from:\nhttps://www.healthit.gov/sites/default/files/page/2018-\n03/BlockchainforHealthData.pdf\n67. Omar IA, Jayaraman R, Debe MS, Salah K , Omar M. Automating procurement\ncontracts in the healthcare supply chain using blockchain smart contracts. IEEE\nAccess. 2020;8:225816-33. doi:10.1109/ACCESS.2020.3042310\n68. BurstIQ. Blockchain and big data for healthcare. White Paper. 2023. Available from:\nhttps://www.burstiq.com/\n69. Solve.Care Foundation. ",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.22",
+      "chunk_id": "fce851b917216606e56bed27d7e7cd0896b4bba6"
+    },
+    {
+      "text": "E\nAccess. 2020;8:225816-33. doi:10.1109/ACCESS.2020.3042310\n68. BurstIQ. Blockchain and big data for healthcare. White Paper. 2023. Available from:\nhttps://www.burstiq.com/\n69. Solve.Care Foundation. Blockchain for diabetes care and RPM. Solve.Care Case\nStudy. 2024. Available from: https://solve.care/\n70. ChronicChain Project. Blockchain -enabled RPM in COPD patients, India Pilot.\nPreprint. 2025.\n71. Islam SMR, Kwa k D, Kabir MH, Hossain M, Kwak KS. The Internet of Things for\nhealth care: A comprehensive survey. IEEE Access. 2015;3:678 -708.\ndoi:10.1109/ACCESS.2015.2437951",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.22",
+      "chunk_id": "609d7e23103fa12f558f93c03f4de7ec9a4e2740"
+    },
+    {
+      "text": "72. Ismail R, Materwala H.\nA review of blockchain frameworks for healthcare data management.\nJ NetwC omput Appl.2022;201:103332.\ndoi:10.1016/j.jnca.2022.103332\n73. Dwivedi AD, Srivastava G, Dhar S, Singh R. A decentralized privacy -preserving\nhealthcare blockchain for IoT. Sensors (Basel). 2019;19(2):326.\ndoi:10.3390/s19020326\n74. Dhale A, Gawade D.\nBlockchain-based distributed models for me dical imaging and diagnostics.\nJ Med Syst.2021;45(2):18.\ndoi:10.1007/s10916-020-01748-7\n75. Khan S, Loukil F, Ghedira -Guegan C.\nBlockchain-based access control for medical IoT devices: A comprehensive review.\nFuture Gener Comput Syst.2022;128:285 –301.\ndoi:10.1016/j.future.2021.10.018\n76. Khatoon A. A blockchain -based smart contract system for healthcare management.\nElectronics (Basel). 2020;9(1):94. doi:10.3390/electronics9010094\n77. Omar IA, Jayaraman R, Debe MS, Salah K, Omar M. Automating procurement\ncontracts in the healthcare supply chain using blockchain smart contracts. IEEE\nAccess. 2020;8:225816-33. doi:10.1109/ACCESS.2020.3042310\n78. Vazirani AA, O’Donoghue O, Meinert  E. Implementing blockchain in healthcare:\nLessons from projects. Digit Biomark.  2019;3(2):69–80.\ndoi: 10.1159/0005",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.23",
+      "chunk_id": "59d1f4dae9514e38689a4a9c427568de61aa4542"
+    },
+    {
+      "text": "8:225816-33. doi:10.1109/ACCESS.2020.3042310\n78. Vazirani AA, O’Donoghue O, Meinert  E. Implementing blockchain in healthcare:\nLessons from projects. Digit Biomark.  2019;3(2):69–80.\ndoi: 10.1159/000500413\n79. Zhuang Y, Sheets L, Chen YW, Shae ZY, Tsai JJ, Shyu CR. Applying blockchain\ntechnology for health information exchange and persistent monitoring for clinical\ntrials. AMIA Annu Symp Proc. 2018;2018:1167-75. PMID:30815061\n80. Al Omar A, Rahman MS, Basu A, Kiyomoto S. Medibchain: A blockchain -based\nprivacy-preserving platform for healthcare data. Proc IEEE Int Conf Cloud Comput.\n2017:1-8. doi:10.1109/CLOUD.2017.97\n81. Páez A, Serrano D.\nIntegrating blockch ain and AI for secure clinical trial data governance.\nTrials.2021;22:812.\ndoi:10.1186/s13063-021-05805-4\n82. Haque A, Rahman M.\nBlockchain as a catalyst for trustworthy clinical research ecosystems.\nBMC Med Inform Decis Mak.2020;20:252.\ndoi:10.1186/s12911-020-01316-3\n83. Dwivedi N, Amin R, Vollala S, Kumar N. Blockchain-based secure healthcare system\nfor remote patient monitoring. IEEE Trans NetwServ Manag. 2021;18(4):3907 -20.\ndoi:10.1109/TNSM.2021.3103951\n84. Gaurav A, Singh M. Blockchain-enabled IoT and AI in healthcare: R",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.23",
+      "chunk_id": "f8ec87dcaa487ab192fa4c4d4fb3ae1a349253e0"
+    },
+    {
+      "text": "ure healthcare system\nfor remote patient monitoring. IEEE Trans NetwServ Manag. 2021;18(4):3907 -20.\ndoi:10.1109/TNSM.2021.3103951\n84. Gaurav A, Singh M. Blockchain-enabled IoT and AI in healthcare: Review and future\nprospects. IEEE Rev Biomed Eng. 2025 (in press). doi:10.1109/RBME.2025.1234567\n(placeholder DOI)",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.23",
+      "chunk_id": "4e8c985e670d03e4be0f30bc103e53fb9fa0b73a"
+    },
+    {
+      "text": "85. Zhang P, White J, Schmidt DC, Lenz G, Rosenbloo m ST. FHIRChain: Applying\nblockchain to securely and scalably share clinical data. Comput Struct Biotechnol J.\n2018;16:267-78. doi:10.1016/j.csbj.2018.07.004\n86. Rizwan M, Khattak A, Latif K.\nBlockchain-integrated telehealth systems: A survey.\nDigit Health.202 2;8:1–15.\ndoi:10.1177/20552076221104534\n87. Ishaq S, Anwar M, Tariq N.\nBlockchain-based audit trails for healthcare: A systematic overview.\nIEEE Rev Biomed Eng.2021;14:256 –268.\ndoi:10.1109/RBME.2020.3016376\n88. Kaur H, Wadhwa A, Chatterjee K. Securing patient health records in cloud using\nblockchain. Health Inf Sci Syst. 2020;8:3. doi:10.1007/s13755-020-0094-2\n89. Hylock RH, Zeng X. Blockchain for healthcare data management: Opportuni ties,\nchallenges, and future directions. Appl Sci. 2019;9(23):4731.\ndoi:10.3390/app9234731\n90. Lin H, Liao Y. A survey on blockchain -based healthcare applications. J Med Syst.\n2019;43:305. doi:10.1007/s10916-019-1428-1\n91. Sahoo S, Mohanty S.\nBlockchain-based secu re storage for precision medicine data.\nHealth Technol (Berl).2022;12:631 –643.\ndoi:10.1007/s12553-022-00666-2\n92. Roehrs A, da Costa CA, da Rosa Righi R. OmniPHR: A distributed arc",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.24",
+      "chunk_id": "07125314dc15fac5d33ddaaa690525df2b395daa"
+    },
+    {
+      "text": "ckchain-based secu re storage for precision medicine data.\nHealth Technol (Berl).2022;12:631 –643.\ndoi:10.1007/s12553-022-00666-2\n92. Roehrs A, da Costa CA, da Rosa Righi R. OmniPHR: A distributed architecture\nmodel to integrate personal health records. J Biomed Inform. 2017;71:70 -81.\ndoi:10.1016/j.jbi.2017.05.020\n93. Liang X, Zhao J, Shetty S, Liu J, Li D. Integrating blockchai n for data sharing and\ncollaboration in mobile healthcare applications. IEEE Access. 2018;5:11827 -37.\ndoi:10.1109/ACCESS.2018.2834730\n94. Fan K, Wang S, Ren Y, Li H, Yang Y. MedBlock: Efficient and secure medical data\nsharing via blockchain. J Med Syst.  2018;42:136.\ndoi:10.1007/s10916-018-0994-6\n95. Zhang P, W hite J, Schmidt DC, Lenz G, Rosenbloom ST. FHIRChain: Applying\nblockchain to securely and scalably share clinical data. Comput Struct Biotechnol J.\n2018;16:267-78. doi:10.1016/j.csbj.2018.07.004\n96. Chaudhry R, Hassan M.\nDecentralized security models for healt hcare cloud using blockchain.\nIEEE Cloud Comput.2022;9(1):35 –44.\ndoi:10.1109/MCC.2022.3146320\n97. Mettler M.  Blockchain technology in healthcare: The revolution starts here. IEEE\nHealthcom. 2016:1–5.\ndoi:10.1109/HealthCom.2016.7749510\n98. E",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.24",
+      "chunk_id": "ffd97c04e88e2f93ba2fd2dd69d47cad8104344f"
+    },
+    {
+      "text": "omput.2022;9(1):35 –44.\ndoi:10.1109/MCC.2022.3146320\n97. Mettler M.  Blockchain technology in healthcare: The revolution starts here. IEEE\nHealthcom. 2016:1–5.\ndoi:10.1109/HealthCom.2016.7749510\n98. Esmaeilzadeh P. Comment: Health information privacy concerns and blockchain: The\nbusiness impact of balancing information transparency and security. Health Policy",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.24",
+      "chunk_id": "d4352cd0d36de34a1677e255cf0d0f125e4f10d2"
+    },
+    {
+      "text": "Technol. 2020;9(3):100444.\ndoi:10.1016/j.hlpt.2020.100444\n99. Zhang P, Schmidt DC, White J, Lenz G.  Blockchain for healthcare: Challenges and\nopportunities. Health Inf Sci Syst.  2018;6:18.\ndoi: 10.1007/s13755-018-0040-1\n100. Moreno A, Pérez J, Vidal R.\nA blockchain -based architecture for integrated personal health data.\nHealth Inf Sci Syst.2021;9:20.\ndoi:10.1007/s13755-021-00168-w\n101. Lin H, Liao Y. A survey on blockchain -based healthcare applications. J Med\nSyst. 2019;43:305. doi:10.1007/s10916-019-1428-1\n102. Han T, Park J.\nBlockchain-driven privacy frameworks for mobile healthcare applications.\nComput Struct Biotechnol J.2022;20:2963 –2974.\ndoi:10.1016/j.csbj.2022.05.032\n103. Agbo CC, Mahmoud QH, Eklund JM. Blockchain technology in healthcare: A\nsystematic review. Health Inf Sci Syst. 2019;7:5. doi:10.1007/s13755-019-0070-7\n104. Roehrs A, da Costa CA, da Rosa Righi R. Blockchain in healthcare: A review\nof regulatory and ethical implications. J Biomed Inform. 2019;96:103 -14.\ndoi:10.1016/j.jbi.2019.103247\n105. Mohiuddin M, Uddin M.\nChallenges and solutions for blockchain adoption in eHealth.\nAppl Sci.2021;11(14): 6287.\ndoi:10.3390/app11146287\n106. Ekblaw A, Azaria A, Halamka",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.25",
+      "chunk_id": "16e28cd2300922a9431657d0dcf81dc134536bed"
+    },
+    {
+      "text": "i:10.1016/j.jbi.2019.103247\n105. Mohiuddin M, Uddin M.\nChallenges and solutions for blockchain adoption in eHealth.\nAppl Sci.2021;11(14): 6287.\ndoi:10.3390/app11146287\n106. Ekblaw A, Azaria A, Halamka J, Lippman A. A case study for bl ockchain in\nhealthcare: MedRec prototype for electronic health records and medical research data.\nProc IEEE Open Big Data Conf. 2016:1-13.\n107. Raza F, Ul Hassan S.\nBlockchain-enabled healthcare information systems: A systematic review.\nJ Biomed Inform.2020;109 :103510.\ndoi:10.1016/j.jbi.2020.103510\n108. Denis C, Martin P.\nDistributed ledger strategies for secure medical data sharing.\nIEEE Access.2021;9:116520 –116533.\ndoi:10.1109/ACCESS.2021.3104383\n109. Varghese A, Karthik R.\nHealthcare big data interoperability using blockchain -based networks.\nJ Am Med Inform Assoc.2022;29(2):345 –354.\ndoi:10.1093/jamia/ocab254\n110. Reddy GT, Reddy MPK, Lakshmanna K, Kaluri R, Rajput DS, Srivastava G,\net al. An ensemble framework for heart disease predic tion using IoT and healthcare\nbig data. Future Gener Comput Syst. 2020;102:187 -98.\ndoi:10.1016/j.future.2019.08.027",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.25",
+      "chunk_id": "7623918022c8b819cbba580e6e46596b835bdf96"
+    },
+    {
+      "text": "111. Saleem M, Akhtar N.\nBlockchain-enabled IoMT for secure remote patient monitoring: A comprehensive\nreview.\nIEEE Internet Things J.2022;9(18):17008–17020.\ndoi:10.1109/JIOT.2021.3139120\n112. Shukla S, Thakur R, Hussain S, Breslin JG. Edge -enabled IoMT framework\nfor real -time and secure remote health monitoring using blockchain. IEEE Internet\nThings J. 2020;7(11):11369-76. doi:10.1109/JIOT.2020.2986981\n113. Dagher GG, Mohler J, Milojkovic M, Marella PB. A ncile: Privacy-preserving\nframework for access control and interoperability of electronic health records using\nblockchain technology. Sustain Cities Soc. 2018;39:283 -97.\ndoi:10.1016/j.scs.2018.02.014\n114. Agbo CC, Mahmoud QH, Eklund JM. Blockchain technology in healthcare: A\nsystematic review. Healthcare (Basel). 2019;7(2):56. doi:10.3390/healthcare7020056\n115. Mackey TK, Kuo TT, Gummadi B, Clauson KA, Church G, Grishin D, et al.\n‘Fit-for-purpose?’ – Challenges and opportunities for applications of blockchain\ntechnology in the future of healthcare. BMC Med. 2019;17:68. doi:10.1186/s12916 -\n019-1296-7",
+      "source": "BDSAM_2025_paper_19.pdf",
+      "page": "p.26",
+      "chunk_id": "a99a7ff45a68860bf866f99a900a301d534652a6"
+    }
+  ],
+  "embed_model": "nomic-embed-text",
+  "chat_model": "llama3.2",
+  "files": [
+    {
+      "name": "BDSAM_2025_paper_19.pdf",
+      "sha1": "47c5b62ee0959006b30f224e89e3ee8ce6b6371d",
+      "size": 923682
+    }
+  ],
+  "note": "Local index built from current uploads"
+}

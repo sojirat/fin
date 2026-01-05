@@ -1,0 +1,27 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+  fintech-lab:
+    build: .
+    container_name: fintech-lab-2025
+    ports:
+      - "8888:8888"   # JupyterLab
+      - "8000:8000"   # FastAPI
+    volumes:
+      - ./work:/work
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - LLM_PROVIDER=ollama
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:

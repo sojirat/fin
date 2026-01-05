@@ -1,0 +1,60 @@
+services:
+  # ===== LLM Runtime =====
+  ollama:
+    image: ollama/ollama:latest
+    hostname: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks: [fintech-net]
+    restart: unless-stopped
+
+  # ===== JupyterLab =====
+  jupyterlab:
+    build:
+      context: ./jupyterlab
+      dockerfile: Dockerfile
+    hostname: jupyterlab
+    environment:
+      JUPYTER_ENABLE_LAB: "yes"
+      JUPYTER_TOKEN: "easytoken"
+      OLLAMA_BASE_URL: "http://ollama:11434"   # แนะนำใส่เพื่อให้ notebook เรียกง่าย
+      OLLAMA_CHAT_MODEL: "llama3.2"
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./notebooks:/home/jovyan/work
+    depends_on:
+      - ollama
+    networks: [fintech-net]
+    restart: unless-stopped
+    entrypoint: ["/usr/local/bin/jupyterlab_entrypoint.sh"]
+
+  # ===== Streamlit UI =====
+  streamlit:
+    build: ./streamlit
+    hostname: streamlit
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_CHAT_MODEL: llama3.2
+      OLLAMA_EMBED_MODEL: nomic-embed-text
+      RAG_DATA_DIR: /app/data
+      RAG_TOP_K: "6"
+      RAG_CHUNK_SIZE: "1200"
+      RAG_CHUNK_OVERLAP: "200"
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./frontend/data:/app/data
+    depends_on:
+      - ollama
+    networks: [fintech-net]
+    restart: unless-stopped
+
+networks:
+  fintech-net:
+
+volumes:
+  ollama_data:
+

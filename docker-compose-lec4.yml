@@ -1,0 +1,91 @@
+services:
+  # ===== LLM Runtime =====
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    hostname: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks: [fintech-net]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  # ===== One-shot: pull models before UI starts =====
+  ollama-pull:
+    image: ollama/ollama:latest
+    container_name: ollama-pull
+    depends_on:
+      ollama:
+        condition: service_healthy
+    networks: [fintech-net]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "/bin/ollama pull llama3.2 &&
+      /bin/ollama pull nomic-embed-text &&
+      echo '✅ Ollama models ready'"
+    restart: "no"
+
+  # ===== JupyterLab =====
+  jupyterlab:
+    build:
+      context: ./jupyterlab
+      dockerfile: Dockerfile
+    container_name: jupyterlab
+    hostname: jupyterlab
+    environment:
+      JUPYTER_ENABLE_LAB: "yes"
+      JUPYTER_TOKEN: "easytoken"
+      OLLAMA_BASE_URL: "http://ollama:11434"   # แนะนำใส่เพื่อให้ notebook เรียกง่าย
+      OLLAMA_CHAT_MODEL: "llama3.2"
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./notebooks:/home/jovyan/work
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ollama-pull:
+        condition: service_completed_successfully
+    networks: [fintech-net]
+    restart: unless-stopped
+    entrypoint: ["/usr/local/bin/jupyterlab_entrypoint.sh"]
+
+  # ===== Streamlit UI =====
+  streamlit:
+    build: ./streamlit
+    container_name: streamlit
+    hostname: streamlit
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_CHAT_MODEL: llama3.2
+      OLLAMA_EMBED_MODEL: nomic-embed-text
+      RAG_DATA_DIR: /app/data
+      RAG_TOP_K: "6"
+      RAG_CHUNK_SIZE: "1200"
+      RAG_CHUNK_OVERLAP: "200"
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./frontend/data:/app/data
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ollama-pull:
+        condition: service_completed_successfully
+    networks: [fintech-net]
+    restart: unless-stopped
+
+networks:
+  fintech-net:
+
+volumes:
+  ollama_data:
+

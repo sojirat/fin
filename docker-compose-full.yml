@@ -1,0 +1,218 @@
+networks:
+  fintech-net:
+
+volumes:
+  minio_data:
+  opensearch_data:
+  ollama_data:
+  kafka_data:
+
+services:
+  # ===== UI =====
+  streamlit:
+    build: ./streamlit
+    hostname: streamlit
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_CHAT_MODEL: llama3.2
+      OLLAMA_EMBED_MODEL: nomic-embed-text
+      RAG_DATA_DIR: /app/data
+      RAG_TOP_K: "6"
+      RAG_CHUNK_SIZE: "1200"
+      RAG_CHUNK_OVERLAP: "200"
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./frontend/data:/app/data
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ollama-pull:
+        condition: service_completed_successfully
+    networks:
+      - fintech-net
+
+  # ===== Object Storage (Lakehouse + Docs + Audit) =====
+  minio:
+    image: minio/minio:latest
+    hostname: minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: admin12345
+    ports:
+      - "9002:9000"   # S3 API (changed to avoid conflict)
+      - "9001:9001"   # Console
+    volumes:
+      - minio_data:/data
+    networks: [fintech-net]
+
+  minio-mc:
+    image: minio/mc:latest
+    depends_on: [minio]
+    entrypoint: ["/bin/sh","-lc"]
+    command: >
+      mc alias set local http://minio:9000 admin admin12345 &&
+      mc mb -p local/lakehouse || true &&
+      mc mb -p local/librarydocs || true &&
+      mc mb -p local/audit || true &&
+      echo "✅ MinIO buckets ready"
+    restart: "no"
+
+  iceberg-rest:
+    image: tabulario/iceberg-rest:0.1.0
+    hostname: iceberg-rest
+    ports:
+      - "8181:8181"
+    environment:
+      AWS_ACCESS_KEY_ID: admin
+      AWS_SECRET_ACCESS_KEY: admin12345
+      AWS_REGION: us-east-1
+      CATALOG_WAREHOUSE: s3://lakehouse/warehouse
+      CATALOG_IO__IMPL: org.apache.iceberg.aws.s3.S3FileIO
+      CATALOG_S3_ENDPOINT: http://minio:9000
+    depends_on: [minio]
+    networks: [fintech-net]
+
+  # ===== Kafka (KRaft) =====
+  kafka:
+    image: ${KAFKA_IMAGE:-apache/kafka:4.1.1}
+    hostname: kafka
+    user: root  # Fix permission issues on macOS
+    ports:
+      - "9092:9092"   # client access from host (localhost)
+    environment:
+      # --- Single-node KRaft (combined broker+controller) ---
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: "broker,controller"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:29093"
+      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "PLAINTEXT"
+
+      # --- Listeners: inside-Docker vs host ---
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT"
+      KAFKA_LISTENERS: "CONTROLLER://:29093,PLAINTEXT://:19092,PLAINTEXT_HOST://:9092"
+      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:19092,PLAINTEXT_HOST://localhost:9092"
+
+      # --- Single node replication factors (must be 1) ---
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+
+      # Kafka 4.x share-coordinator topics (single node)
+      KAFKA_SHARE_COORDINATOR_STATE_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_SHARE_COORDINATOR_STATE_TOPIC_MIN_ISR: 1
+
+      # Cluster id can be any valid UUID-like string (keep stable across restarts when using volumes)
+      KAFKA_LOG_DIRS: "/tmp/kraft-combined-logs"
+      CLUSTER_ID: "4L6g3nShT-eMCtK--X86sw"
+
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      
+    networks: [fintech-net]
+
+    volumes:
+      - kafka_data:/tmp/kraft-combined-logs
+
+  init-topics:
+    image: ${KAFKA_IMAGE:-apache/kafka:4.1.1}
+    container_name: init-topics
+    depends_on:
+      kafka:
+        condition: service_healthy
+    command:
+      - sh
+      - -lc
+      - |
+          set -e
+          cd /opt/kafka/bin
+
+          if [ -x ./kafka-topics.sh ]; then
+            ./kafka-topics.sh --bootstrap-server kafka:19092 --create --if-not-exists --topic transactions --partitions 3 --replication-factor 1
+            ./kafka-topics.sh --bootstrap-server kafka:19092 --create --if-not-exists --topic fraud-alerts --partitions 3 --replication-factor 1
+            ./kafka-topics.sh --bootstrap-server kafka:19092 --list
+          elif [ -x ./kafka-topics ]; then
+            ./kafka-topics --bootstrap-server kafka:19092 --create --if-not-exists --topic transactions --partitions 3 --replication-factor 1
+            ./kafka-topics --bootstrap-server kafka:19092 --create --if-not-exists --topic fraud-alerts --partitions 3 --replication-factor 1
+            ./kafka-topics --bootstrap-server kafka:19092 --list
+          else
+            echo "ERROR: kafka-topics tool not found in /opt/kafka/bin"
+            ls -la /opt/kafka/bin
+            exit 127
+          fi
+    restart: "no"
+    networks: [fintech-net]
+
+  # ===== Layer 4/5: OpenSearch (Search + ONE Vector) =====
+  opensearch:
+    image: opensearchproject/opensearch:2.19.0
+    hostname: opensearch
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: "ChangeMe_Strong_123!@#"  # ใส่ไว้กัน fail
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    # sysctls not supported on macOS Docker Desktop
+    # sysctls:
+    #   vm.max_map_count: 262144
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+    ports:
+      - "9200:9200"
+      - "9600:9600"
+    networks: [fintech-net]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200 >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      
+  opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:2.19.0
+    hostname: opensearch-dashboards
+    environment:
+      OPENSEARCH_HOSTS: '["http://opensearch:9200"]'
+    ports:
+      - "5601:5601"
+    depends_on: [opensearch]
+    networks: [fintech-net]
+
+  # ===== Ollama (LLM Runtime) =====
+  ollama:
+    image: ollama/ollama:latest
+    hostname: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks: [fintech-net]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    networks: [fintech-net]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "/bin/ollama pull llama3.2 &&
+      /bin/ollama pull nomic-embed-text &&
+      echo '✅ Ollama models ready'"
+    restart: "no"
